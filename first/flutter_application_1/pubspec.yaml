@@ -1,0 +1,9 @@
+name: proxy_server
+description: CORS proxy for ruz.fa.ru
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  shelf: ^1.4.0
+  http: ^1.2.0
