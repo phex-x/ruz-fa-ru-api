@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:time_scheduler_table/time_scheduler_table.dart';
 import '../models/lesson.dart';
 import '../services/api_service.dart';
+import '../services/prefs_service.dart';
 
 const _kBg = Color(0xFFF2F2F7);
 const _kBlue = Color(0xFF007AFF);
@@ -58,6 +59,11 @@ class _ScheduleScreenState extends State<ScheduleScreen>
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
     _goToWeek(DateTime.now());
+    PrefsService.saveLastTarget(
+      type: widget.type,
+      id: widget.id,
+      name: widget.name,
+    );
   }
 
   @override
@@ -387,7 +393,7 @@ class _ListView extends StatelessWidget {
 
         DateTime? parsed;
         try {
-          parsed = dateFmt.parse(date);
+          parsed = dateFmt.parse(date.replaceAll('-', '.'));
         } catch (_) {}
         final dateLabel = parsed != null ? dayFmt.format(parsed) : date;
 

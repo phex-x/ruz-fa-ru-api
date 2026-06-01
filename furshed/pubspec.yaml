@@ -1,0 +1,40 @@
+name: furshed
+description: Приложение расписания Финансового университета на базе ruz.fa.ru
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  go_router: ^8.2.0
+  cupertino_icons: ^1.0.2
+  dio: ^5.7.0
+  intl: ^0.20.2
+  time_scheduler_table:
+    path: ../time_scheduler_table/
+  flutter_switch: ^0.3.2
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

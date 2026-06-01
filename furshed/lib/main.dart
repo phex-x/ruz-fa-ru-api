@@ -5,45 +5,57 @@ import 'models/schedule_target.dart';
 import 'screens/search_screen.dart';
 import 'screens/schedule_screen.dart';
 import 'screens/combined_schedule_screen.dart';
+import 'services/prefs_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('ru', null);
-  runApp(const ScheduleApp());
+  final lastTarget = await PrefsService.loadLastTarget();
+  runApp(ScheduleApp(initialTarget: lastTarget));
 }
 
 class ScheduleApp extends StatelessWidget {
-  const ScheduleApp({super.key});
+  final ({String type, String id, String name})? initialTarget;
 
-  static final _router = GoRouter(
-    routes: [
-      GoRoute(
-        path: '/',
-        builder: (_, __) => const SearchScreen(),
-        routes: [
-          GoRoute(
-            path: 'schedule/:type/:id',
-            builder: (context, state) => ScheduleScreen(
-              type: state.pathParameters['type']!,
-              id: Uri.decodeComponent(state.pathParameters['id']!),
-              name: state.queryParameters['name'] ?? '',
+  const ScheduleApp({super.key, this.initialTarget});
+
+  GoRouter _buildRouter() {
+    final t = initialTarget;
+    final initialLocation = t != null
+        ? '/schedule/${t.type}/${Uri.encodeComponent(t.id)}?name=${Uri.encodeComponent(t.name)}'
+        : '/';
+
+    return GoRouter(
+      initialLocation: initialLocation,
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, __) => const SearchScreen(),
+          routes: [
+            GoRoute(
+              path: 'schedule/:type/:id',
+              builder: (context, state) => ScheduleScreen(
+                type: state.pathParameters['type']!,
+                id: Uri.decodeComponent(state.pathParameters['id']!),
+                name: state.queryParameters['name'] ?? '',
+              ),
             ),
-          ),
-          GoRoute(
-            path: 'combined',
-            builder: (context, state) => CombinedScheduleScreen(
-              targets: state.extra as List<ScheduleTarget>,
+            GoRoute(
+              path: 'combined',
+              builder: (context, state) => CombinedScheduleScreen(
+                targets: state.extra as List<ScheduleTarget>,
+              ),
             ),
-          ),
-        ],
-      ),
-    ],
-  );
+          ],
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Расписание ФА',
+      title: 'ruz',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: const ColorScheme.light(
@@ -73,7 +85,7 @@ class ScheduleApp extends StatelessWidget {
           ),
         ),
       ),
-      routerConfig: _router,
+      routerConfig: _buildRouter(),
     );
   }
 }
